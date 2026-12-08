@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salma Mohamed Mansour Qamar | Portfolio</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for Crisp Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#060B19',
+              900: '#0B132B',
+              800: '#131F3F',
+              700: '#1C2D5A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle circuit/grid aesthetic background */
+    .circuit-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(6, 182, 212, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
+    }
+    .dark .circuit-grid {
+      background-image: 
+        linear-gradient(to right, rgba(34, 211, 238, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.07) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-white transition-colors duration-300">
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-navy-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Monogram -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          SQ
+        </div>
+        <span class="font-semibold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">
+          Salma<span class="text-cyan-500">.dev</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">About</a>
+        <a href="#projects" class="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Skills</a>
+        <a href="#education" class="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Education</a>
+        <a href="#certifications" class="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Certifications</a>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Customize Links Trigger -->
+        <button id="open-customize-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 hover:bg-cyan-500/20 transition-all" title="Edit URLs & Export Portfolio">
+          <i class="fa-solid fa-sliders"></i>
+          <span class="hidden sm:inline">Customize Links</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-navy-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300/70 dark:hover:bg-navy-700 transition-colors">
+          <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden p-2.5 rounded-xl bg-slate-200/70 dark:bg-navy-800 text-slate-700 dark:text-slate-200">
+          <i class="fa-solid fa-bars text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 px-4 py-3 space-y-2">
+      <a href="#about" class="mobile-nav-link block py-2 px-3 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">About</a>
+      <a href="#projects" class="mobile-nav-link block py-2 px-3 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Projects</a>
+      <a href="#skills" class="mobile-nav-link block py-2 px-3 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Skills</a>
+      <a href="#education" class="mobile-nav-link block py-2 px-3 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Education</a>
+      <a href="#certifications" class="mobile-nav-link block py-2 px-3 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-navy-800">Certifications</a>
+    </div>
+  </header>
+
+  <main id="top" class="circuit-grid">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-28">
+      <!-- Ambient Glow -->
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[300px] bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 blur-3xl rounded-full pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-3xl">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-mono mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Open to Learning, Projects & Collaboration
+          </div>
+
+          <!-- Name -->
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Salma Mohamed <br class="hidden sm:block" />
+            <span class="bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 bg-clip-text text-transparent">
+              Mansour Qamar
+            </span>
+          </h1>
+
+          <!-- Title -->
+          <p class="mt-4 text-base sm:text-xl font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+            Computer Science &amp; Information Technology Student <span class="text-cyan-500 font-semibold">|</span> Aspiring Software &amp; Interactive Systems Developer
+          </p>
+
+          <!-- Contact & Links Action Row -->
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <!-- Mailto Button -->
+            <a href="mailto:one554489@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white font-medium text-sm shadow-lg shadow-cyan-500/20 transition-all">
+              <i class="fa-solid fa-envelope"></i>
+              <span>one554489@gmail.com</span>
+            </a>
+
+            <!-- Copy Email Button -->
+            <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 hover:border-cyan-500/50 text-slate-700 dark:text-slate-200 font-medium text-sm shadow-sm transition-all">
+              <i class="fa-regular fa-copy text-cyan-500"></i>
+              <span>Copy Email</span>
+            </button>
+
+            <!-- LinkedIn Link -->
+            <a id="hero-linkedin-link" href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 hover:border-cyan-500/50 text-slate-700 dark:text-slate-200 font-medium text-sm shadow-sm transition-all">
+              <i class="fa-brands fa-linkedin text-cyan-500 text-base"></i>
+              <span>LinkedIn</span>
+            </a>
+
+            <!-- GitHub Link -->
+            <a id="hero-github-link" href="https://github.com/dashboard" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 text-slate-700 dark:text-slate-200 font-medium text-sm shadow-sm transition-all">
+              <i class="fa-brands fa-github text-emerald-500 text-base"></i>
+              <span id="hero-github-text">https://github.com/dashboard</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-14 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-navy-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">
+            <i class="fa-solid fa-user-astronaut"></i>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">About Me</h2>
+        </div>
+
+        <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+          <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
+            First-year Computer Science and Information Technology student at Innovation University with a strong interest in core computing principles and building practical software solutions from the ground up. Actively developing hands-on experience in structured programming, web development, and embedded systems through applied projects and hardware prototypes. Committed to writing clean, readable code and solving technical problems methodically.
+          </p>
+
+          <!-- Quick Pillar Highlights -->
+          <div class="mt-6 pt-6 border-t border-slate-200/80 dark:border-slate-700/80 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">FOCUS 01</p>
+                <p class="text-sm font-semibold text-slate-900 dark:text-white">Structured Software</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">FOCUS 02</p>
+                <p class="text-sm font-semibold text-slate-900 dark:text-white">Embedded Systems</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-500 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">FOCUS 03</p>
+                <p class="text-sm font-semibold text-slate-900 dark:text-white">Semantic Web</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                <i class="fa-solid fa-diagram-project"></i>
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Featured Projects</h2>
+            </div>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              Applied engineering across embedded hardware prototypes, structured C++ logic, and semantic HTML5.
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter -->
+          <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-200/70 dark:bg-navy-800 border border-slate-300/60 dark:border-slate-700/80 gap-1">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-navy-950 text-cyan-600 dark:text-cyan-400 shadow-sm transition-all">
+              All
+            </button>
+            <button type="button" data-filter="hardware" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+              Hardware &amp; Embedded
+            </button>
+            <button type="button" data-filter="software" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+              Software &amp; Web
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          
+          <!-- Project 1: Smart Hospital Patient Monitoring System -->
+          <article data-category="hardware" class="project-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-cyan-500/50 shadow-sm hover:shadow-xl hover:shadow-cyan-500/5 transition-all">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">
+                  <i class="fa-solid fa-heart-pulse"></i> Software + Hardware
+                </span>
+                <span class="text-xs font-mono text-slate-400">01</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">
+                Smart Hospital Patient Monitoring System
+              </h3>
+
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                <strong class="text-slate-800 dark:text-slate-100">Objective:</strong> Designed and developed an integrated healthcare monitoring system that tracks patient vital signs in real time and triggers automated alerts when critical thresholds or combined warning indicators occur.
+              </p>
+
+              <!-- Implementation & Workflow -->
+              <div class="mb-5">
+                <p class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold mb-2">
+                  Implementation &amp; Workflow
+                </p>
+                <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                    <span>Integrated a temperature sensor and a heart rate sensor to continuously measure key patient vital signs.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                    <span>Added an emergency push-button enabling patients to manually call for immediate medical assistance.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                    <span>Utilized digital logic gates to evaluate multi-sensor conditions and determine when critical alert thresholds are met.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                    <span>Built a display/software monitoring interface to present live sensor readings and system status clearly.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <!-- Technologies & Tools -->
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Embedded C/C++</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Arduino IDE</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Digital Logic Gates</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Heart Rate Sensor</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Temperature Sensor</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Emergency Push-Button</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Display / Monitoring Interface</span>
+              </div>
+
+              <!-- Demonstration Preview Trigger & External Link -->
+              <div class="pt-4 border-t border-slate-200/80 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
+                <button type="button" id="open-demo-modal-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/20 transition-all">
+                  <i class="fa-solid fa-microchip"></i>
+                  <span>Circuit &amp; System Preview</span>
+                </button>
+                <a id="proj1-demo-link" href="#demo-preview" class="hidden inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:underline" target="_blank" rel="noopener noreferrer">
+                  <span>External Demo</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: C++ Console Application -->
+          <article data-category="software" class="project-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-cyan-500/50 shadow-sm hover:shadow-xl hover:shadow-cyan-500/5 transition-all">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/20">
+                  <i class="fa-solid fa-terminal"></i> Software &amp; Logic
+                </span>
+                <span class="text-xs font-mono text-slate-400">02</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">
+                C++ Console Application
+              </h3>
+              <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-3">
+                Student Data &amp; Calculation System
+              </p>
+
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                <strong class="text-slate-800 dark:text-slate-100">Objective:</strong> Built an interactive command-line application using structured programming to process user inputs and execute logical and mathematical operations accurately.
+              </p>
+
+              <div class="mb-5">
+                <p class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold mb-2">
+                  Implementation
+                </p>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Designed program architecture, modularized logic into reusable functions, and validated edge cases to ensure reliable execution.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">C++</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Visual Studio Code</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">MinGW g++</span>
+              </div>
+
+              <div id="proj2-footer" class="hidden pt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+                <a id="proj2-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:underline">
+                  <i class="fa-brands fa-github"></i>
+                  <span>View Repository / Demo</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Structured Web Page -->
+          <article data-category="software" class="project-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-cyan-500/50 shadow-sm hover:shadow-xl hover:shadow-cyan-500/5 transition-all">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/20">
+                  <i class="fa-solid fa-code"></i> Web Development
+                </span>
+                <span class="text-xs font-mono text-slate-400">03</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">
+                Structured Web Page
+              </h3>
+              <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-3">
+                Personal Information &amp; Resource Page
+              </p>
+
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                <strong class="text-slate-800 dark:text-slate-100">Objective:</strong> Developed a clean, well-organized web page presenting structured content for clear browser readability and intuitive navigation.
+              </p>
+
+              <div class="mb-5">
+                <p class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold mb-2">
+                  Implementation
+                </p>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Built semantic document layout using standard HTML elements, structured lists, tables, and links, and verified cross-browser display consistency.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">HTML5</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Visual Studio Code</span>
+              </div>
+
+              <div id="proj3-footer" class="hidden pt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+                <a id="proj3-live-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:underline">
+                  <i class="fa-solid fa-globe"></i>
+                  <span>Open Live Preview</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Interactive Arduino Prototype -->
+          <article data-category="hardware" class="project-card flex flex-col justify-between rounded-2xl p-6 sm:p-7 bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-cyan-500/50 shadow-sm hover:shadow-xl hover:shadow-cyan-500/5 transition-all">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">
+                  <i class="fa-solid fa-bolt"></i> Hardware &amp; Embedded
+                </span>
+                <span class="text-xs font-mono text-slate-400">04</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">
+                Interactive Arduino Prototype
+              </h3>
+              <p class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-3">
+                Sensor-Based Interactive Circuit
+              </p>
+
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                <strong class="text-slate-800 dark:text-slate-100">Objective:</strong> Created a physical computing prototype integrating microcontroller code with electronic components to perform automated input-response tasks.
+              </p>
+
+              <div class="mb-5">
+                <p class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold mb-2">
+                  Implementation
+                </p>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Wrote and uploaded control firmware, wired breadboard circuitry, and calibrated hardware response for stable performance.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Arduino IDE</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">C/C++</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Arduino Board &amp; Electronic Components</span>
+              </div>
+
+              <div id="proj4-footer" class="hidden pt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+                <a id="proj4-demo-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:underline">
+                  <i class="fa-solid fa-play-circle"></i>
+                  <span>View Demonstration Gallery</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical & Core Skills Section -->
+    <section id="skills" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-navy-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3 mb-10">
+          <span class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">
+            <i class="fa-solid fa-layer-group"></i>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Technical &amp; Core Skills</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Category 1: Programming & Web -->
+          <div class="rounded-2xl p-6 bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Programming &amp; Web</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">C++</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">HTML5</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Embedded C/C++ (Arduino)</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Development Environments -->
+          <div class="rounded-2xl p-6 bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Development Environments</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Visual Studio Code</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Visual Studio</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Arduino IDE</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">MinGW g++</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Core Foundations -->
+          <div class="rounded-2xl p-6 bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-500 flex items-center justify-center">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Core Foundations</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Structured Programming &amp; Problem Solving</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Calculus &amp; Function Analysis</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Digital Logic &amp; Data Representation</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Software Development Principles</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Design & Workflow -->
+          <div class="rounded-2xl p-6 bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center">
+                <i class="fa-solid fa-compass-drafting"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Design &amp; Workflow</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Canva</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Technical Documentation</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Analytical Thinking</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Self-Directed Learning</span>
+              <span class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Team Collaboration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3 mb-10">
+          <span class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Education</h2>
+        </div>
+
+        <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-cyan-500 to-emerald-500"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                Bachelor of Computer Science and Information Technology
+              </h3>
+              <p class="mt-1 text-base font-medium text-cyan-600 dark:text-cyan-400">
+                Innovation University
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono font-medium text-slate-700 dark:text-slate-300 self-start sm:self-center">
+              <i class="fa-regular fa-calendar text-emerald-500"></i>
+              <span>2026 - Present | First Year</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-navy-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3 mb-10">
+          <span class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">
+            <i class="fa-solid fa-certificate"></i>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Certifications</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="rounded-2xl p-6 sm:p-7 bg-white dark:bg-navy-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-cyan-500/50 shadow-sm transition-all relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-cyan-500 to-teal-500"></div>
+            <div class="flex items-start justify-between gap-4 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">
+                <i class="fa-solid fa-award"></i> Cisco
+              </span>
+              <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-medium">Completed</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+              Cisco Course Certificate
+            </h3>
+            <p class="mt-1 text-sm font-medium text-cyan-600 dark:text-cyan-400">
+              Cisco Networking Academy
+            </p>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Completed Cisco training covering core networking concepts, connectivity fundamentals, and practical IT problem-solving skills.
+            </p>
+
+            <div id="cert-cisco-footer" class="hidden mt-4 pt-4 border-t border-slate-200/80 dark:border-slate-700/80">
+              <a id="cert-cisco-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:underline">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>View Certificate Credential</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-950 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="text-sm font-semibold text-slate-900 dark:text-white">Salma Mohamed Mansour Qamar</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Computer Science &amp; Information Technology Student</p>
+      </div>
+
+      <div class="flex items-center gap-4 text-sm">
+        <a href="mailto:one554489@gmail.com" class="text-slate-600 dark:text-slate-400 hover:text-cyan-500 transition-colors" aria-label="Email">
+          <i class="fa-solid fa-envelope text-lg"></i>
+        </a>
+        <a id="footer-linkedin-link" href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" class="text-slate-600 dark:text-slate-400 hover:text-cyan-500 transition-colors" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin text-lg"></i>
+        </a>
+        <a id="footer-github-link" href="https://github.com/dashboard" target="_blank" rel="noopener noreferrer" class="text-slate-600 dark:text-slate-400 hover:text-emerald-500 transition-colors" aria-label="GitHub">
+          <i class="fa-brands fa-github text-lg"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Smart Hospital Patient Monitoring System Interactive Circuit / Logic Simulator -->
+  <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+            Smart Hospital Patient Monitoring — Interactive Logic Preview
+          </h3>
+        </div>
+        <button id="close-demo-modal-btn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-navy-800">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+          Test the hardware logic gates and monitoring display workflow by adjusting simulated patient vitals or triggering the emergency push-button:
+        </p>
+
+        <!-- Simulated Sensor Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs font-mono mb-2">
+              <span class="text-slate-500 dark:text-slate-400">HEART RATE SENSOR</span>
+              <span id="sim-hr-val" class="font-bold text-cyan-500">78 BPM</span>
+            </div>
+            <input id="sim-hr-input" type="range" min="40" max="160" value="78" class="w-full accent-cyan-500 cursor-pointer" />
+            <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+              <span>40 BPM</span>
+              <span>Threshold &gt; 120</span>
+              <span>160 BPM</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs font-mono mb-2">
+              <span class="text-slate-500 dark:text-slate-400">TEMPERATURE SENSOR</span>
+              <span id="sim-temp-val" class="font-bold text-emerald-500">36.8 °C</span>
+            </div>
+            <input id="sim-temp-input" type="range" min="35.0" max="41.0" step="0.1" value="36.8" class="w-full accent-emerald-500 cursor-pointer" />
+            <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+              <span>35.0 °C</span>
+              <span>Threshold &gt; 38.5</span>
+              <span>41.0 °C</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency Push-Button & Logic Output -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-900 text-slate-100 border border-slate-700 font-mono">
+          <div>
+            <p class="text-[11px] text-slate-400 uppercase">Digital Logic Gate Evaluation</p>
+            <p id="sim-status-text" class="text-sm sm:text-base font-bold text-emerald-400 mt-0.5">
+              STATUS: NORMAL — VITALS STABLE
+            </p>
+          </div>
+          <button id="sim-emergency-btn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-95 text-white text-xs font-bold tracking-wide shadow-lg shadow-rose-600/30 transition-all">
+            <i class="fa-solid fa-bell mr-1.5"></i> EMERGENCY PUSH-BUTTON
+          </button>
+        </div>
+
+        <!-- SVG Block Diagram -->
+        <div class="rounded-xl p-4 bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <svg viewBox="0 0 640 150" class="w-full min-w-[480px] h-auto font-mono text-[11px]">
+            <!-- Inputs -->
+            <rect x="10" y="15" width="145" height="32" rx="8" fill="#0e7490" fill-opacity="0.18" stroke="#06b6d4" stroke-width="1.5"/>
+            <text x="82" y="35" text-anchor="middle" fill="#22d3ee">Heart Rate Sensor</text>
+
+            <rect x="10" y="60" width="145" height="32" rx="8" fill="#047857" fill-opacity="0.18" stroke="#10b981" stroke-width="1.5"/>
+            <text x="82" y="80" text-anchor="middle" fill="#34d399">Temp Sensor</text>
+
+            <rect x="10" y="105" width="145" height="32" rx="8" fill="#be123c" fill-opacity="0.18" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="82" y="125" text-anchor="middle" fill="#fb7185">Emergency Button</text>
+
+            <!-- Connectors -->
+            <line x1="155" y1="31" x2="235" y2="55" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="155" y1="76" x2="235" y2="76" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="155" y1="121" x2="235" y2="98" stroke="#64748b" stroke-width="1.5"/>
+
+            <!-- Logic Gates & Microcontroller -->
+            <rect x="235" y="35" width="175" height="80" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="322" y="68" text-anchor="middle" fill="#f8fafc" font-weight="bold">Digital Logic Gates</text>
+            <text x="322" y="88" text-anchor="middle" fill="#94a3b8">&amp; Arduino MCU</text>
+
+            <!-- Output Connector -->
+            <line x1="410" y1="75" x2="470" y2="75" stroke="#64748b" stroke-width="1.5"/>
+
+            <!-- Display / Alert -->
+            <rect id="svg-alert-box" x="470" y="35" width="160" height="80" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+            <text x="550" y="68" text-anchor="middle" fill="#ecfdf5" font-weight="bold">Monitoring Display</text>
+            <text id="svg-alert-label" x="550" y="88" text-anchor="middle" fill="#6ee7b7">&amp; Alert System</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Customize Links & Download Standalone Portfolio Drawer/Modal -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">Customize Portfolio Links</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Paste your real URLs, apply live, or download a ready-to-host HTML file.</p>
+        </div>
+        <button id="close-customize-btn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-navy-800">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="customize-form" class="p-6 space-y-4 overflow-y-auto text-sm">
+        <div>
+          <label for="input-linkedin" class="block text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 mb-1">LinkedIn Profile URL</label>
+          <input id="input-linkedin" type="url" value="https://linkedin.com/in/your-profile" placeholder="https://linkedin.com/in/salma-qamar" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+        </div>
+
+        <div>
+          <label for="input-github" class="block text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 mb-1">GitHub Profile URL</label>
+          <input id="input-github" type="url" value="https://github.com/dashboard" placeholder="https://github.com/salma-qamar" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+          <p class="text-xs font-mono font-semibold text-cyan-600 dark:text-cyan-400 mb-3">Optional Project Demo / Repository Links</p>
+          
+          <div class="space-y-3">
+            <div>
+              <label for="input-proj1" class="block text-xs text-slate-600 dark:text-slate-400 mb-1">1. Smart Hospital Monitoring Demo / Video URL</label>
+              <input id="input-proj1" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div>
+              <label for="input-proj2" class="block text-xs text-slate-600 dark:text-slate-400 mb-1">2. C++ Console Application Repository URL</label>
+              <input id="input-proj2" type="url" placeholder="https://github.com/..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div>
+              <label for="input-proj3" class="block text-xs text-slate-600 dark:text-slate-400 mb-1">3. Structured Web Page Live URL</label>
+              <input id="input-proj3" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div>
+              <label for="input-proj4" class="block text-xs text-slate-600 dark:text-slate-400 mb-1">4. Interactive Arduino Prototype Demo URL</label>
+              <input id="input-proj4" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div>
+              <label for="input-cert-cisco" class="block text-xs text-slate-600 dark:text-slate-400 mb-1">Cisco Certificate Credential URL</label>
+              <input id="input-cert-cisco" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-end gap-3">
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 text-slate-900 dark:text-white font-semibold text-xs sm:text-sm transition-colors">
+            Apply Changes
+          </button>
+          <button id="download-html-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition-all">
+            <i class="fa-solid fa-download"></i>
+            <span>Download Updated HTML</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Portfolio Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Toast Notification System (No alert() used)
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const accent = type === 'success'
+          ? 'border-emerald-500/40 bg-slate-900/95 text-emerald-300'
+          : 'border-cyan-500/40 bg-slate-900/95 text-cyan-300';
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border ${accent} text-xs sm:text-sm font-medium shadow-xl backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0`;
+        toast.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${message}</span>`;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 2800);
+      }
+
+      // 2. Dark / Light Theme Toggle
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+
+      function updateThemeIcon() {
+        const isDark = htmlEl.classList.contains('dark');
+        themeIcon.className = isDark ? 'fa-solid fa-sun text-sm text-amber-300' : 'fa-solid fa-moon text-sm text-slate-700';
+      }
+
+      // Check saved theme preference
+      try {
+        const savedTheme = localStorage.getItem('salma-portfolio-theme');
+        if (savedTheme === 'light') {
+          htmlEl.classList.remove('dark');
+        } else if (savedTheme === 'dark') {
+          htmlEl.classList.add('dark');
+        }
+      } catch (e) {}
+      updateThemeIcon();
+
+      themeToggleBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        updateThemeIcon();
+        try {
+          localStorage.setItem('salma-portfolio-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // 3. Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // 4. Copy Email Button (Using reliable textarea + execCommand fallback)
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      copyEmailBtn.addEventListener('click', () => {
+        const email = 'one554489@gmail.com';
+        const tempInput = document.createElement('textarea');
+        tempInput.value = email;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Email copied: one554489@gmail.com');
+        } catch (err) {
+          showToast('Email: one554489@gmail.com', 'info');
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // 5. Interactive Project Category Filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(b => {
+            b.classList.remove('active', 'bg-white', 'dark:bg-navy-950', 'text-cyan-600', 'dark:text-cyan-400', 'shadow-sm', 'font-semibold');
+            b.classList.add('text-slate-600', 'dark:text-slate-300', 'font-medium');
+          });
+          btn.classList.add('active', 'bg-white', 'dark:bg-navy-950', 'text-cyan-600', 'dark:text-cyan-400', 'shadow-sm', 'font-semibold');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'font-medium');
+
+          projectCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 6. Smart Hospital Patient Monitoring Interactive Circuit Modal
+      const demoModal = document.getElementById('demo-modal');
+      const openDemoBtn = document.getElementById('open-demo-modal-btn');
+      const closeDemoBtn = document.getElementById('close-demo-modal-btn');
+      const hrInput = document.getElementById('sim-hr-input');
+      const tempInput = document.getElementById('sim-temp-input');
+      const hrVal = document.getElementById('sim-hr-val');
+      const tempVal = document.getElementById('sim-temp-val');
+      const statusText = document.getElementById('sim-status-text');
+      const emergencyBtn = document.getElementById('sim-emergency-btn');
+      const svgAlertBox = document.getElementById('svg-alert-box');
+      const svgAlertLabel = document.getElementById('svg-alert-label');
+
+      let manualEmergency = false;
+
+      function evaluatePatientLogic() {
+        const hr = parseInt(hrInput.value, 10);
+        const temp = parseFloat(tempInput.value);
+        hrVal.textContent = `${hr} BPM`;
+        tempVal.textContent = `${temp.toFixed(1)} °C`;
+
+        const highHR = hr > 120 || hr < 50;
+        const highTemp = temp > 38.5;
+
+        if (manualEmergency) {
+          statusText.textContent = 'CRITICAL ALERT: MANUAL EMERGENCY CALL TRIGGERED!';
+          statusText.className = 'text-sm sm:text-base font-bold text-rose-400 mt-0.5';
+          svgAlertBox.setAttribute('fill', '#881337');
+          svgAlertBox.setAttribute('stroke', '#f43f5e');
+          svgAlertLabel.textContent = 'EMERGENCY ACTIVE';
+        } else if (highHR && highTemp) {
+          statusText.textContent = 'CRITICAL ALERT: COMBINED HR + TEMP THRESHOLD EXCEEDED!';
+          statusText.className = 'text-sm sm:text-base font-bold text-rose-400 mt-0.5';
+          svgAlertBox.setAttribute('fill', '#881337');
+          svgAlertBox.setAttribute('stroke', '#f43f5e');
+          svgAlertLabel.textContent = 'CRITICAL ALERT';
+        } else if (highHR || highTemp) {
+          statusText.textContent = 'WARNING: SINGLE VITAL THRESHOLD EXCEEDED';
+          statusText.className = 'text-sm sm:text-base font-bold text-amber-400 mt-0.5';
+          svgAlertBox.setAttribute('fill', '#78350f');
+          svgAlertBox.setAttribute('stroke', '#f59e0b');
+          svgAlertLabel.textContent = 'WARNING STATE';
+        } else {
+          statusText.textContent = 'STATUS: NORMAL — VITALS STABLE';
+          statusText.className = 'text-sm sm:text-base font-bold text-emerald-400 mt-0.5';
+          svgAlertBox.setAttribute('fill', '#064e3b');
+          svgAlertBox.setAttribute('stroke', '#10b981');
+          svgAlertLabel.textContent = '& Alert System';
+        }
+      }
+
+      hrInput.addEventListener('input', () => { manualEmergency = false; evaluatePatientLogic(); });
+      tempInput.addEventListener('input', () => { manualEmergency = false; evaluatePatientLogic(); });
+      emergencyBtn.addEventListener('click', () => {
+        manualEmergency = !manualEmergency;
+        emergencyBtn.innerHTML = manualEmergency
+          ? '<i class="fa-solid fa-rotate-left mr-1.5"></i> RESET EMERGENCY'
+          : '<i class="fa-solid fa-bell mr-1.5"></i> EMERGENCY PUSH-BUTTON';
+        evaluatePatientLogic();
+      });
+
+      openDemoBtn.addEventListener('click', () => {
+        demoModal.classList.remove('hidden');
+        demoModal.classList.add('flex');
+      });
+      closeDemoBtn.addEventListener('click', () => {
+        demoModal.classList.add('hidden');
+        demoModal.classList.remove('flex');
+      });
+      demoModal.addEventListener('click', (e) => {
+        if (e.target === demoModal) {
+          demoModal.classList.add('hidden');
+          demoModal.classList.remove('flex');
+        }
+      });
+
+      // 7. Customize Links & Export Updated Standalone HTML
+      const customizeModal = document.getElementById('customize-modal');
+      const openCustomizeBtn = document.getElementById('open-customize-btn');
+      const closeCustomizeBtn = document.getElementById('close-customize-btn');
+      const customizeForm = document.getElementById('customize-form');
+      const downloadHtmlBtn = document.getElementById('download-html-btn');
+
+      openCustomizeBtn.addEventListener('click', () => {
+        customizeModal.classList.remove('hidden');
+        customizeModal.classList.add('flex');
+      });
+      closeCustomizeBtn.addEventListener('click', () => {
+        customizeModal.classList.add('hidden');
+        customizeModal.classList.remove('flex');
+      });
+      customizeModal.addEventListener('click', (e) => {
+        if (e.target === customizeModal) {
+          customizeModal.classList.add('hidden');
+          customizeModal.classList.remove('flex');
+        }
+      });
+
+      function applyCustomLinks() {
+        const linkedinUrl = document.getElementById('input-linkedin').value.trim();
+        const githubUrl = document.getElementById('input-github').value.trim();
+        const p1 = document.getElementById('input-proj1').value.trim();
+        const p2 = document.getElementById('input-proj2').value.trim();
+        const p3 = document.getElementById('input-proj3').value.trim();
+        const p4 = document.getElementById('input-proj4').value.trim();
+        const certCisco = document.getElementById('input-cert-cisco').value.trim();
+
+        if (linkedinUrl) {
+          document.getElementById('hero-linkedin-link').setAttribute('href', linkedinUrl);
+          document.getElementById('footer-linkedin-link').setAttribute('href', linkedinUrl);
+        }
+        if (githubUrl) {
+          document.getElementById('hero-github-link').setAttribute('href', githubUrl);
+          document.getElementById('hero-github-text').textContent = githubUrl;
+          document.getElementById('footer-github-link').setAttribute('href', githubUrl);
+        }
+
+        const proj1Link = document.getElementById('proj1-demo-link');
+        if (p1) {
+          proj1Link.setAttribute('href', p1);
+          proj1Link.classList.remove('hidden');
+        } else {
+          proj1Link.classList.add('hidden');
+        }
+
+        const proj2Footer = document.getElementById('proj2-footer');
+        const proj2Link = document.getElementById('proj2-repo-link');
+        if (p2) {
+          proj2Link.setAttribute('href', p2);
+          proj2Footer.classList.remove('hidden');
+        } else {
+          proj2Footer.classList.add('hidden');
+        }
+
+        const proj3Footer = document.getElementById('proj3-footer');
+        const proj3Link = document.getElementById('proj3-live-link');
+        if (p3) {
+          proj3Link.setAttribute('href', p3);
+          proj3Footer.classList.remove('hidden');
+        } else {
+          proj3Footer.classList.add('hidden');
+        }
+
+        const proj4Footer = document.getElementById('proj4-footer');
+        const proj4Link = document.getElementById('proj4-demo-link');
+        if (p4) {
+          proj4Link.setAttribute('href', p4);
+          proj4Footer.classList.remove('hidden');
+        } else {
+          proj4Footer.classList.add('hidden');
+        }
+
+        const certCiscoFooter = document.getElementById('cert-cisco-footer');
+        const certCiscoLink = document.getElementById('cert-cisco-link');
+        if (certCisco) {
+          certCiscoLink.setAttribute('href', certCisco);
+          certCiscoFooter.classList.remove('hidden');
+        } else {
+          certCiscoFooter.classList.add('hidden');
+        }
+      }
+
+      customizeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        applyCustomLinks();
+        customizeModal.classList.add('hidden');
+        customizeModal.classList.remove('flex');
+        showToast('Portfolio links updated!');
+      });
+
+      downloadHtmlBtn.addEventListener('click', () => {
+        applyCustomLinks();
+        // Close modals cleanly before serializing document
+        customizeModal.classList.add('hidden');
+        customizeModal.classList.remove('flex');
+        demoModal.classList.add('hidden');
+        demoModal.classList.remove('flex');
+
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Salma-Qamar-Portfolio.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded Salma-Qamar-Portfolio.html!');
+      });
+    });
+  </script>
+</body>
+</html>
